@@ -20,7 +20,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+        with:
+         path: .
       - name: Validate Python syntax
         run: python -m compileall -q app
 
