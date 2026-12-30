@@ -17,19 +17,22 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
 
-    steps:
+   steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-         path: .
+
+      - name: Show workspace
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 3 -name Dockerfile -type f
+
       - name: Validate Python syntax
         run: python -m compileall -q app
 
       - name: Validate Dockerfile
         run: |
-          docker run --rm \
-            -i hadolint/hadolint < Dockerfile
-
+          docker run --rm -i hadolint/hadolint < ./Dockerfile
   build-test:
     name: Build and Test
     runs-on: ubuntu-latest
