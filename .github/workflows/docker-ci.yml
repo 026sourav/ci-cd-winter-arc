@@ -31,8 +31,8 @@ jobs:
         run: python -m compileall -q app
 
       - name: Validate Dockerfile
-        run: |
-          docker run --rm -i hadolint/hadolint < ./Dockerfile
+        run: docker run --rm -i hadolint/hadolint < "$GITHUB_WORKSPACE/Dockerfile"
+
   build-test:
     name: Build and Test
     runs-on: ubuntu-latest
